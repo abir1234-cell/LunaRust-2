@@ -1,1 +1,16 @@
-
+{
+  "name": "LunaRust",
+  "id": "lunarust",
+  "version": "0.1.0",
+  "author": "abir1234-cell",
+  "description": "Lunar Client style mod for Minecraft Rust Edition",
+  "main": "lib/arm64-v8a/liblunarust.so",
+  "icon": "icon.png",
+  "min_launcher_version": "1.0.0",
+  "target": "android-arm64-v8a",
+  "entrypoints": {
+    "tick": "lunarust_tick",
+    "clear_input": "lunarust_clear_frame_input",
+    "version": "lunarust_version"
+  }
+}
