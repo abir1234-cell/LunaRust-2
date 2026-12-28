@@ -57,11 +57,14 @@ impl ModuleManager {
             }
         }
 
+        // Clone snapshot to avoid borrow conflict with &mut self
+        let snap_clone = self.snap.clone();
+
         if self.menu_open {
-            crate::ui::mod_menu::draw(self, &self.snap);
+            crate::ui::mod_menu::draw(self, &snap_clone);
         }
         if self.hud_edit_mode {
-            crate::ui::hud_editor::draw(self, &self.snap);
+            crate::ui::hud_editor::draw(self, &snap_clone);
         }
 
         let now = horizon_api::now_ms();
