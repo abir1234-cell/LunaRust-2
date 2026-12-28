@@ -74,11 +74,34 @@ jobs:
           STRIP="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
           [ -x "$STRIP" ] && "$STRIP" --strip-all ./jniLibs/arm64-v8a/liblunarust.so || true
 
-      - name: Show size
+      - name: Show .so size
         run: ls -lh ./jniLibs/arm64-v8a/liblunarust.so
+
+      - name: Package .hnmod
+        run: |
+          set -e
+          rm -rf hnmod_pkg
+          mkdir -p hnmod_pkg/lib/arm64-v8a
+          cp mod.json hnmod_pkg/mod.json
+          cp icon.png hnmod_pkg/icon.png
+          cp ./jniLibs/arm64-v8a/liblunarust.so hnmod_pkg/lib/arm64-v8a/liblunarust.so
+          cd hnmod_pkg
+          zip -r -9 ../LunaRust.hnmod .
+          cd ..
+          ls -lh LunaRust.hnmod
+
+      - name: Check .hnmod size under 20 MB
+        run: |
+          SIZE=$(stat -c%s LunaRust.hnmod)
+          echo "LunaRust.hnmod size: $SIZE bytes"
+          if [ "$SIZE" -ge 20971520 ]; then
+            echo "ERROR: LunaRust.hnmod exceeds 20 MB limit!"
+            exit 1
+          fi
+          echo "Size OK (under 20 MB)"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: lunarust-android-arm64
-          path: ./jniLibs/arm64-v8a/liblunarust.so
+          name: LunaRust-hnmod
+          path: ./LunaRust.hnmod
           if-no-files-found: error
