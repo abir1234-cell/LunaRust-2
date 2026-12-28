@@ -245,4 +245,6 @@ pub fn now_ms() -> u64 {
 }
 pub fn now_secs() -> f64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0)
+}pub fn clear_frame_input_hook() {
+    // Backend-specific; NullBackend uses its own. Horizon Launcher implements clear_frame_input on its side.
 }
