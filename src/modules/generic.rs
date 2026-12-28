@@ -97,10 +97,10 @@ impl Module for GenericModule {
         let wa = horizon_api::rgb(240, 200, 110);
 
         match self.id {
-            1 => hud_text(x, y, &format!("FPS: {:.0}", snap.fps), ok, 10.0),
-            2 => hud_text(x, y, &format!("Ping: {}ms", snap.ping_ms), ok, 10.0),
-            3 => hud_text(x, y, &format!("CPS: {} | {}", snap.cps_left, snap.cps_right), wa, 10.0),
-            4 => hud_text(x, y, &format!("XYZ: {:.1} {:.1} {:.1}", snap.player_pos.x, snap.player_pos.y, snap.player_pos.z), tc, 10.0),
+            1 => { hud_text(x, y, &format!("FPS: {:.0}", snap.fps), ok, 10.0); }
+            2 => { hud_text(x, y, &format!("Ping: {}ms", snap.ping_ms), ok, 10.0); }
+            3 => { hud_text(x, y, &format!("CPS: {} | {}", snap.cps_left, snap.cps_right), wa, 10.0); }
+            4 => { hud_text(x, y, &format!("XYZ: {:.1} {:.1} {:.1}", snap.player_pos.x, snap.player_pos.y, snap.player_pos.z), tc, 10.0); }
             5 => {
                 let b = |v: bool| if v { "1" } else { "0" };
                 hud_text(x, y, &format!("W:{} A:{} S:{} D:{}", b(snap.key_forward), b(snap.key_left), b(snap.key_back), b(snap.key_right)), tc, 10.0);
@@ -110,9 +110,9 @@ impl Module for GenericModule {
                 for a in &snap.armor { t += a.durability; m += a.max_durability; }
                 hud_text(x, y, &format!("Armor: {}/{}", t, m), tc, 10.0);
             }
-            7 => hud_text(x, y, &format!("Effects: {}", snap.potions.len()), tc, 10.0),
-            14 => hud_text(x, y, &format!("Combo: {}", snap.cps_left), wa, 10.0),
-            15 => hud_text(x, y, "Reach: 3.00", tc, 10.0),
+            7 => { hud_text(x, y, &format!("Effects: {}", snap.potions.len()), tc, 10.0); }
+            14 => { hud_text(x, y, &format!("Combo: {}", snap.cps_left), wa, 10.0); }
+            15 => { hud_text(x, y, "Reach: 3.00", tc, 10.0); }
             18 => {
                 let yaw = snap.yaw.rem_euclid(360.0);
                 let dir = if yaw < 45.0 || yaw >= 315.0 { "N" }
@@ -121,49 +121,51 @@ impl Module for GenericModule {
                     else { "W" };
                 hud_text(x, y, &format!("Dir: {} ({:.0}°)", dir, yaw), tc, 10.0);
             }
-            19 => hud_text(x, y, &format!("Biome: {}", snap.biome), tc, 10.0),
+            19 => { hud_text(x, y, &format!("Biome: {}", snap.biome), tc, 10.0); }
             20 => {
                 let t = (snap.world_time_ticks.rem_euclid(24000) + 6000) % 24000;
                 let h = t / 1000;
                 let min = (t % 1000) * 60 / 1000;
                 hud_text(x, y, &format!("Time: {:02}:{:02}", h, min), tc, 10.0);
             }
-            21 => hud_text(x, y, &format!("Day: {}", snap.day), tc, 10.0),
-            22 => hud_text(x, y, "Speed: 0.00", tc, 10.0),
-            23 => hud_text(x, y, "Mem: -- MB", tc, 10.0),
+            21 => { hud_text(x, y, &format!("Day: {}", snap.day), tc, 10.0); }
+            22 => { hud_text(x, y, "Speed: 0.00", tc, 10.0); }
+            23 => { hud_text(x, y, "Mem: -- MB", tc, 10.0); }
             24 => {
                 let ip = if snap.server_ip.is_empty() { "Singleplayer" } else { &snap.server_ip };
                 hud_text(x, y, &format!("Server: {}", ip), tc, 10.0);
             }
-            25 => hud_text(x, y, &format!("Players: {}", snap.player_count), tc, 10.0),
-            26 => if snap.bow_charge > 0.0 {
-                hud_text(x, y, &format!("Bow: {:.0}%", snap.bow_charge * 100.0), wa, 10.0);
-            },
-            27 => hud_text(x, y, &format!("Arrows: {}", snap.arrow_count), tc, 10.0),
+            25 => { hud_text(x, y, &format!("Players: {}", snap.player_count), tc, 10.0); }
+            26 => {
+                if snap.bow_charge > 0.0 {
+                    hud_text(x, y, &format!("Bow: {:.0}%", snap.bow_charge * 100.0), wa, 10.0);
+                }
+            }
+            27 => { hud_text(x, y, &format!("Arrows: {}", snap.arrow_count), tc, 10.0); }
             28 => {
                 let d = snap.held_item.durability;
                 let m = snap.held_item.max_durability.max(1);
                 hud_text(x, y, &format!("Durability: {}/{}", d, m), tc, 10.0);
             }
-            29 => hud_text(x, y, &format!("Saturation: {:.1}", snap.saturation), tc, 10.0),
-            30 => hud_text(x, y, &format!("FrameGen: {:.0}", snap.fps * self.get_f32("multiplier", 5.0)), wa, 10.0),
-            31 => hud_text(x, y, "Waypoints: 0", tc, 10.0),
-            34 => hud_text(x, y, &format!("Held: {} x{}", snap.held_item.name, snap.held_item.count), tc, 10.0),
+            29 => { hud_text(x, y, &format!("Saturation: {:.1}", snap.saturation), tc, 10.0); }
+            30 => { hud_text(x, y, &format!("FrameGen: {:.0}", snap.fps * self.get_f32("multiplier", 5.0)), wa, 10.0); }
+            31 => { hud_text(x, y, "Waypoints: 0", tc, 10.0); }
+            34 => { hud_text(x, y, &format!("Held: {} x{}", snap.held_item.name, snap.held_item.count), tc, 10.0); }
             35 => {
                 let s = snap.playtime_secs as u64;
                 hud_text(x, y, &format!("Playtime: {:02}:{:02}:{:02}", s / 3600, (s % 3600) / 60, s % 60), tc, 10.0);
             }
-            36 => hud_text(x, y, &format!("HP: {:.0}/{:.0}", snap.health, snap.max_health), tc, 10.0),
-            37 => hud_text(x, y, "Cooldowns: ready", tc, 10.0),
-            38 => hud_text(x, y, "BossBar: --", tc, 10.0),
-            45 => hud_text(x, y, &format!("Inv: {} x{}", snap.held_item.name, snap.held_item.count), tc, 10.0),
-            46 => hud_text(x, y, "Level: 0", tc, 10.0),
-            48 => hud_text(x, y, "TNT: --", wa, 10.0),
-            56 => hud_text(x, y, "Bedwars: Iron 0 Gold 0", tc, 10.0),
-            59 => hud_text(x, y, "Damage: 0.0", wa, 10.0),
-            70 => hud_text(x, y, "Skyblock: --", tc, 10.0),
-            71 => hud_text(x, y, "Stopwatch: 00:00", tc, 10.0),
-            _ => hud_text(x, y, self.name, tc, 10.0),
+            36 => { hud_text(x, y, &format!("HP: {:.0}/{:.0}", snap.health, snap.max_health), tc, 10.0); }
+            37 => { hud_text(x, y, "Cooldowns: ready", tc, 10.0); }
+            38 => { hud_text(x, y, "BossBar: --", tc, 10.0); }
+            45 => { hud_text(x, y, &format!("Inv: {} x{}", snap.held_item.name, snap.held_item.count), tc, 10.0); }
+            46 => { hud_text(x, y, "Level: 0", tc, 10.0); }
+            48 => { hud_text(x, y, "TNT: --", wa, 10.0); }
+            56 => { hud_text(x, y, "Bedwars: Iron 0 Gold 0", tc, 10.0); }
+            59 => { hud_text(x, y, "Damage: 0.0", wa, 10.0); }
+            70 => { hud_text(x, y, "Skyblock: --", tc, 10.0); }
+            71 => { hud_text(x, y, "Stopwatch: 00:00", tc, 10.0); }
+            _ => { hud_text(x, y, self.name, tc, 10.0); }
         }
     }
 }
