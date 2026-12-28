@@ -59,7 +59,12 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
 
       - name: Install cargo-ndk
-        run: cargo install cargo-ndk --locked
+        run: |
+          if ! command -v cargo-ndk >/dev/null 2>&1; then
+            cargo install cargo-ndk --locked
+          else
+            echo "cargo-ndk already installed"
+          fi
 
       - name: Build (release, arm64-v8a)
         run: cargo ndk -t arm64-v8a -o ./jniLibs build --release --lib
