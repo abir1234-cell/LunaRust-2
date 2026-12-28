@@ -1,22 +1,25 @@
-github/workflows/build.yml
-src/horizon_api.rs
-src/main.rs
-src/lib.rs
-src/core/mod.rs
-src/core/module.rs
-src/core/settings.rs
-src/core/event.rs
-src/core/config.rs
-src/core/module_manager.rs
-src/ui/mod.rs
-src/ui/theme.rs
-src/ui/widgets.rs
-src/ui/mod_menu.rs
-src/ui/hud_editor.rs
-src/renderer/mod.rs
-src/renderer/text.rs
-src/renderer/rect.rs
-src/modules/mod.rs
-src/modules/framegen/mod.rs
-src/modules/framegen/interpolator.rs
-src/modules/framegen/optical_flow.rs
+[package]
+name = "lunarust"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "lunarust"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "lunarust-desktop"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false
+incremental = false
+overflow-checks = false
